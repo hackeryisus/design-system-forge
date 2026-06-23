@@ -1,0 +1,80 @@
+/* =========================================================================
+   tokens.css — generated from manifest.json. Do not hand-edit.
+   Two layers: (1) raw tokens, (2) semantic vars consumers actually use.
+   Swap brands by swapping this file; semantic names stay stable.
+   ========================================================================= */
+
+:root {
+  /* --- raw tokens (from manifest.color / type / shape) ----------------- */
+  /* colors */
+  --c-bg-dark:        #001627;   /* manifest.color.palette[*] */
+  --c-bg-light:       #f0ede8;
+  --c-accent:         #19C3B2;   /* manifest.color.accent.hex */
+  --c-accent-hover:   #22ddd0;
+  --c-accent-dim:     rgba(25,195,178,0.15);
+  --c-accent-glow:    rgba(25,195,178,0.35);
+
+  /* type */
+  --font-display: "Fraunces", Georgia, serif;       /* manifest.type.display */
+  --font-body:    "Inter", system-ui, sans-serif;   /* manifest.type.body */
+  --font-mono:    "JetBrains Mono", monospace;      /* manifest.type.mono */
+
+  /* scale (manifest.type.scale) */
+  --fs-hero:    clamp(3rem, 7.5vw, 7rem);
+  --fs-section: clamp(2rem, 5vw, 3.5rem);
+  --fs-body:    1rem;
+  --lh-body:    1.6;
+
+  /* shape (manifest.shape) */
+  --radius:      12px;
+  --radius-lg:   20px;
+  --radius-pill: 100px;
+
+  /* motion (manifest.motion) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- semantic layer: dark default (consume these, not raw tokens) ------- */
+:root {
+  --bg:            var(--c-bg-dark);
+  --text:          #e8edf2;
+  --muted:         #7a8fa6;
+  --faint:         #3d5368;
+  --accent:        var(--c-accent);
+  --accent-hover:  var(--c-accent-hover);
+  --border:        rgba(255,255,255,0.08);
+}
+
+/* --- light mode --------------------------------------------------------- */
+:root[data-theme="light"] {
+  --bg:     var(--c-bg-light);
+  --text:   var(--c-bg-dark);
+  --muted:  #4a6278;
+  --faint:  #8ca0b0;
+  --border: rgba(0,22,39,0.10);
+}
+
+/* --- minimal primitives so the tokens are usable out of the box --------- */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+h1, h2, h3 { font-family: var(--font-display); }
+.btn {
+  background: var(--accent);
+  color: var(--bg);                 /* neutral text on accent fill */
+  border-radius: var(--radius-pill);
+  border: 0;
+  transition: background .2s var(--ease-out);
+}
+.btn:hover { background: var(--accent-hover); }
+.label {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}

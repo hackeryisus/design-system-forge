@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/hackeryisus/design-system-forge/manifest.schema.json",
+  "title": "Design System Manifest",
+  "description": "Machine-readable source of truth for a brand's design system. Derived views (tokens.css, README) regenerate from this. Only `schemaVersion` and `brand` are required; every design category is optional so partial brands validate.",
+  "type": "object",
+  "required": ["schemaVersion", "brand"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "examples": ["1.0"] },
+    "generated": { "type": "string", "description": "ISO date the manifest was generated." },
+    "brand": {
+      "type": "object",
+      "required": ["name", "slug"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "tagline": { "type": "string" },
+        "sources": { "type": "array", "items": { "type": "string" }, "description": "Reference files/URLs this was extracted from." }
+      }
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "palette": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["token", "hex", "role"],
+            "additionalProperties": false,
+            "properties": {
+              "token": { "type": "string" },
+              "hex": { "type": "string" },
+              "role": { "type": "string" },
+              "confidence": { "enum": ["low", "medium", "high"] }
+            }
+          }
+        },
+        "accent": {
+          "type": "object",
+          "required": ["hex", "rule"],
+          "additionalProperties": false,
+          "properties": {
+            "token": { "type": "string" },
+            "hex": { "type": "string" },
+            "rule": { "type": "string", "description": "How the single accent is applied; treatment over count." },
+            "variants": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "text": { "type": "string" },
+              "muted": { "type": "string" },
+              "faint": { "type": "string" }
+            }
+          },
+          "description": "Keyed by mode, e.g. `dark` / `light`."
+        },
+        "border": { "type": "object", "additionalProperties": { "type": "string" } },
+        "antiPatterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["hex", "reason"],
+            "additionalProperties": false,
+            "properties": { "hex": { "type": "string" }, "reason": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "type": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "display": { "$ref": "#/$defs/fontRole" },
+        "body": { "$ref": "#/$defs/fontRole" },
+        "mono": { "$ref": "#/$defs/fontRole" },
+        "scale": { "type": "object", "additionalProperties": { "type": "string" } },
+        "label": { "type": "string" }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius": { "type": "string" },
+        "radiusLg": { "type": "string" },
+        "radiusPill": { "type": "string" },
+        "border": { "type": "string" },
+        "button": { "type": "string" },
+        "elevation": { "type": "string" }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "easeOut": { "type": "string" },
+        "spring": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": "string" },
+        "person": { "type": "string" },
+        "tagline": { "type": "string" },
+        "casing": { "type": "string" },
+        "ctaStyle": { "type": "string" },
+        "rules": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "antiPatterns": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "fontRole": {
+      "type": "object",
+      "required": ["family"],
+      "additionalProperties": false,
+      "properties": {
+        "family": { "type": "string" },
+        "fallback": { "type": "string" },
+        "role": { "type": "string" },
+        "weights": { "type": "array", "items": { "type": "number" } },
+        "emphasis": { "type": "string" },
+        "confidence": { "enum": ["low", "medium", "high"] }
+      }
+    }
+  }
+}
